@@ -1,7 +1,81 @@
 /* WhatsappSidebar.css
-   Estilo inspirado en Discord: fondo oscuro, lista de "canales",
-   avatar con iniciales, barra activa a la izquierda, hover sutil. */
+   Estilo inspirado en Discord: rail de servidores, buscador,
+   lista de DMs con estado online y barra de usuario abajo. */
 
+.sidebar-wrapper {
+    display: flex;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+/* ---------- Rail de servidores (columna angosta izquierda) ---------- */
+.server-rail {
+    width: 72px;
+    height: 100%;
+    background-color: #1e1f22;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.server-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #313338;
+    color: #dbdee1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-radius 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    text-decoration: none;
+}
+
+.server-icon:hover {
+    border-radius: 16px;
+    background-color: #5865f2;
+    color: #ffffff;
+}
+
+.home-icon {
+    background-color: #5865f2;
+    color: #ffffff;
+}
+
+.home-icon:hover {
+    border-radius: 16px;
+    background-color: #4752c4;
+}
+
+.add-server {
+    color: #23a55a;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.add-server:hover {
+    background-color: #23a55a;
+    color: #ffffff;
+}
+
+.rail-divider {
+    width: 32px;
+    height: 2px;
+    background-color: #35363c;
+    border-radius: 1px;
+    margin: 2px 0;
+}
+
+/* ---------- Sidebar de DMs ---------- */
 .sidebar {
     width: 280px;
     height: 100%;
@@ -13,19 +87,31 @@
     box-sizing: border-box;
 }
 
-.sidebar-header {
-    color: #f2f3f5;
-    font-size: 15px;
-    font-weight: 600;
+.sidebar-search {
     height: 48px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
-    padding: 0 16px;
-    margin: 0;
-    border-bottom: 1px solid #1f2023;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
-    letter-spacing: 0.2px;
+    flex-shrink: 0;
+}
+
+.sidebar-search input {
+    width: 100%;
+    height: 28px;
+    background-color: #1e1f22;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    color: #dbdee1;
+    font-size: 13px;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.sidebar-search input::placeholder {
+    color: #949ba4;
 }
 
 .sidebar-list {
@@ -60,10 +146,13 @@
     color: #ffffff;
 }
 
-
+.contact-avatar-wrapper,
+.user-avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
 
 .contact-avatar {
-    flex-shrink: 0;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -82,6 +171,30 @@
 .contact-item:hover .contact-avatar,
 .contact-item.active .contact-avatar {
     border-radius: 35%;
+}
+
+.status-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 3px solid #2b2d31;
+    box-sizing: content-box;
+}
+
+.contact-item:hover .status-dot,
+.contact-item.active .status-dot {
+    border-color: #404249;
+}
+
+.status-dot.online {
+    background-color: #23a55a;
+}
+
+.status-dot.offline {
+    background-color: #80848e;
 }
 
 .contact-info {
@@ -111,16 +224,83 @@
     opacity: 0.85;
 }
 
+/* ---------- Barra de usuario (abajo del todo) ---------- */
+.sidebar-user-bar {
+    height: 52px;
+    flex-shrink: 0;
+    background-color: #232428;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.username {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2f3f5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-status {
+    margin: 0;
+    font-size: 11px;
+    color: #949ba4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.user-actions .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: #b5bac1;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.user-actions .icon-btn:hover {
+    background-color: #35373c;
+    color: #dbdee1;
+}
+
 /* Scrollbar discordera */
-.sidebar-list::-webkit-scrollbar {
+.sidebar-list::-webkit-scrollbar,
+.server-rail::-webkit-scrollbar {
     width: 8px;
 }
 
-.sidebar-list::-webkit-scrollbar-thumb {
+.sidebar-list::-webkit-scrollbar-thumb,
+.server-rail::-webkit-scrollbar-thumb {
     background-color: #1e1f22;
     border-radius: 4px;
 }
 
-.sidebar-list::-webkit-scrollbar-track {
+.sidebar-list::-webkit-scrollbar-track,
+.server-rail::-webkit-scrollbar-track {
     background: transparent;
 }
