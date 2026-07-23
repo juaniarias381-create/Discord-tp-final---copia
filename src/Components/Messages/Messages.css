@@ -1,0 +1,303 @@
+/* Messages.css
+   Lista de mensajes + formulario de envío, estilo Discord. */
+
+.chat-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 16px 0;
+    /* Padding lateral a 0 para que el hover del mensaje cubra todo el ancho */
+    gap: 4px;
+    overflow-y: auto;
+    background-color: #313338;
+}
+
+/* Botón "Eliminar historial" al estilo de botón destructivo secundario de Discord */
+.chat-messages>button {
+    align-self: flex-start;
+    background-color: #da373c;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 16px;
+    margin-bottom: 12px;
+    transition: background-color 0.1s ease;
+}
+
+.chat-messages>button:hover {
+    background-color: #a92b2f;
+}
+
+.chat-messages>button:active {
+    background-color: #892225;
+}
+
+.chat-messages h2 {
+    color: #949ba4;
+    font-size: 15px;
+    font-weight: 500;
+    margin: auto;
+    text-align: center;
+}
+
+/* Mensajes al estilo Discord (flujo continuo sin burbujas) */
+.bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start !important;
+    /* Todos los mensajes van a la izquierda */
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 16px 8px 72px;
+    /* Margen para el avatar */
+    min-height: 56px;
+    /* El avatar es position:absolute y no suma a la altura real,
+       así que forzamos un mínimo para que nunca quede más chico que él
+       y termine pisando el mensaje de abajo */
+    box-sizing: border-box;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+    position: relative;
+    transition: background-color 0.1s ease;
+}
+
+.bubble:hover {
+    background-color: #2e3035;
+    /* Hover de Discord */
+}
+
+/* Pseudo-avatar Discord */
+.bubble::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+}
+
+/* Avatar de recibidos: Verde Discord */
+.bubble-received::before {
+    background-color: #23a55a;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="white"><path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.5-5c.89-.66,1.76-1.37,2.58-2.1a75.14,75.14,0,0,0,73.1,0c.82.73,1.69,1.44,2.58,2.1a68.43,68.43,0,0,1-10.5,5,77.7,77.7,0,0,0,6.63,10.85,105.73,105.73,0,0,0,31-18.83C129.08,46.77,122.9,24,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/></svg>');
+}
+
+/* Avatar de enviados: Blurple Discord */
+.bubble-sent::before {
+    background-color: #5865f2;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="white"><path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.5-5c.89-.66,1.76-1.37,2.58-2.1a75.14,75.14,0,0,0,73.1,0c.82.73,1.69,1.44,2.58,2.1a68.43,68.43,0,0,1-10.5,5,77.7,77.7,0,0,0,6.63,10.85,105.73,105.73,0,0,0,31-18.83C129.08,46.77,122.9,24,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/></svg>');
+}
+
+/* Cabecera del mensaje: Autor e información */
+.bubble-author {
+    margin: 0 0 4px 0 !important;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f2f3f5 !important;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.25;
+}
+
+/* Agregar timestamp estático como el de Discord para máxima similitud visual */
+.bubble-author::after {
+    content: "hoy a las 15:42";
+    color: #949ba4;
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 8px;
+    opacity: 0.8;
+}
+
+/* Texto del mensaje */
+.bubble p:not(.bubble-author) {
+    margin: 0;
+    color: #dbdee1;
+    font-size: 14px;
+    line-height: 1.375rem;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Botón "Eliminar" estilizado como barra flotante de acciones rápidas */
+.bubble button {
+    position: absolute;
+    right: 16px;
+    top: 4px;
+    font-size: 0 !important;
+    /* Oculta el texto "Eliminar" */
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: #313338;
+    border: 1px solid #1e1f22;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease, background-color 0.1s ease;
+    z-index: 5;
+}
+
+.bubble button::after {
+    content: "✕";
+    font-size: 14px;
+    color: #b5bac1;
+    font-weight: bold;
+}
+
+.bubble:hover button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bubble button:hover {
+    background-color: #da373c !important;
+}
+
+.bubble button:hover::after {
+    color: #ffffff;
+}
+
+/* Formulario de envío, anclado abajo (fuera del área con scroll) */
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #383a40;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 16px;
+    /* Separación de la lista de mensajes */
+    box-sizing: border-box;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.message-form textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: #dbdee1;
+    font-size: 14px;
+    font-family: inherit;
+    max-height: 120px;
+    line-height: 1.4;
+    padding: 4px 0;
+}
+
+.message-form textarea::placeholder {
+    color: #6d6f78;
+}
+
+/* Botones de iconos */
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #b5bac1;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.1s ease;
+}
+
+.icon-btn:hover {
+    background-color: transparent;
+    color: #dbdee1;
+}
+
+.mic-btn {
+    color: #5865f2;
+    font-size: 18px;
+}
+
+.mic-btn:hover {
+    color: #7289da;
+}
+
+.emoji-wrapper {
+    position: relative;
+    display: flex;
+}
+
+.emoji-picker-container {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    /* Alineado a la izquierda para evitar salirse de la pantalla */
+    z-index: 20;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Scrollbar estilo Discord para la lista de mensajes */
+.chat-messages {
+    scrollbar-width: thin;
+    scrollbar-color: #1a1b1e #2b2d31;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 16px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background-color: #1a1b1e;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+    border-radius: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background-color: #2b2d31;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+}
+
+/* Agrupación de mensajes consecutivos del mismo remitente estilo Discord */
+.bubble-sent+.bubble-sent::before,
+.bubble-received+.bubble-received::before {
+    display: none !important;
+}
+
+.bubble-sent+.bubble-sent .bubble-author,
+.bubble-received+.bubble-received .bubble-author {
+    display: none !important;
+}
+
+.bubble-sent+.bubble-sent,
+.bubble-received+.bubble-received {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    min-height: 0 !important;
+}
