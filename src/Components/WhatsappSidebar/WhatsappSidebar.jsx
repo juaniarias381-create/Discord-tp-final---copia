@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ContactContext } from '../../Context/ContactContext'
+import { getContactStatus } from '../../mockData/contactStatus'
 import './WhatsappSidebar.css'
 
 // Servidores de ejemplo para el rail izquierdo (mock, no vienen del context)
@@ -12,7 +13,7 @@ const mock_servers = [
     { id: 5, label: "SP" },
 ]
 
-const WhatsappSidebar = () => {
+const WhatsappSidebar = ({ onAddFriendClick }) => {
     const { contacts } = useContext(ContactContext)
     const { contact_id } = useParams()
     const [search, setSearch] = useState("")
@@ -42,6 +43,38 @@ const WhatsappSidebar = () => {
             </nav>
 
             <aside className="sidebar">
+                {/* Este bloque solo se ve en celular (ver media query en el CSS) */}
+                <div className="mobile-sidebar-header">
+                    <h2 className="mobile-sidebar-title">Mensajes</h2>
+                    <div className="mobile-sidebar-actions">
+                        <button className="mobile-action-btn" title="Buscar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2"></circle>
+                                <path d="M20 20l-4.35-4.35" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path>
+                            </svg>
+                        </button>
+                        <button className="mobile-action-btn" title="Mensajes directos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8"></rect>
+                                <path d="M4 6.5l8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
+                            </svg>
+                        </button>
+                        <button className="mobile-add-friend-btn" onClick={onAddFriendClick}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.8"></circle>
+                                <path d="M3.5 19c.5-3.5 3-5 5.5-5s5 1.5 5.5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"></path>
+                                <path d="M17.5 8v5M15 10.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"></path>
+                            </svg>
+                            <span className="mobile-add-friend-label">Añadir amigos</span>
+                        </button>
+                        <button className="mobile-action-btn mobile-compose-btn" title="Nuevo mensaje">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
                 <div className="sidebar-search">
                     <input
                         type="text"
@@ -56,7 +89,7 @@ const WhatsappSidebar = () => {
                         filtered_contacts.map(
                             (contact) => {
                                 const isActive = Number(contact_id) === contact.id
-                                const isOnline = contact.id % 2 !== 0
+                                const status = getContactStatus(contact.id)
                                 return (
                                     <Link
                                         to={`/contact/${contact.id}`}
@@ -67,7 +100,7 @@ const WhatsappSidebar = () => {
                                             <div className="contact-avatar">
                                                 {contact.name.charAt(0)}
                                             </div>
-                                            <span className={`status-dot${isOnline ? ' online' : ' offline'}`}></span>
+                                            <span className={`status-dot ${status}`}></span>
                                         </div>
                                         <div className="contact-info">
                                             <h3 className="contact-name">{contact.name}</h3>

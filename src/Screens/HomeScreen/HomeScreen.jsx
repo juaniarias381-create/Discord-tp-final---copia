@@ -1,6 +1,7 @@
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import Header from "../../Components/Header/Header"
 import WhatsappSidebar from "../../Components/WhatsappSidebar/WhatsappSidebar"
+import FriendsMain from "../../Components/FriendsMain/FriendsMain"
 import { ContactContext } from "../../Context/ContactContext"
 import "./HomeScreen.css"
 
@@ -11,10 +12,14 @@ function HomeScreen (){
         {id: 2, price: 250, title: "tv noblex"}
     ] */
 
-   
+    // Solo se usa en la resolución de celular, para alternar entre
+    // ver la lista de chats o la pantalla de Amigos (una a la vez)
+    const [mobileView, setMobileView] = useState("chats") // 'chats' | 'friends'
+
     return (
-        <div className="home-page">
-            <WhatsappSidebar/>
+        <div className={`home-page${mobileView === "friends" ? " show-friends-mobile" : ""}`}>
+            <WhatsappSidebar onAddFriendClick={() => setMobileView("friends")} />
+            <FriendsMain onBackMobile={() => setMobileView("chats")} />
             {/* <h1>Productos</h1>
             {
                 products.map(product => {

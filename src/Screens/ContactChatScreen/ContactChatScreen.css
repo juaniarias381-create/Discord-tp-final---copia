@@ -20,26 +20,200 @@
 }
 
 .chat-header {
-    margin: 0;
     height: 48px;
     padding: 0 16px;
     display: flex;
     align-items: center;
-    color: #f2f3f5;
-    font-size: 16px;
-    font-weight: 600;
+    justify-content: space-between;
     background-color: #313338;
     border-bottom: 1px solid #1f2023;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
-    gap: 8px;
+    flex-shrink: 0;
 }
 
-/* Discord DM style: '@ user' icon prefix */
-.chat-header::before {
-    content: "@";
-    color: #80848e;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 1;
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.chat-header-avatar {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5865f2, #7289da);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.chat-header-name {
+    margin: 0;
+    color: #f2f3f5;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.chat-header-right .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #b5bac1;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.1s ease;
+}
+
+.chat-header-right .icon-btn:hover {
+    color: #dbdee1;
+}
+
+.chat-header-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 144px;
+    height: 24px;
+    padding: 0 6px;
+    background-color: #1e1f22;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: width 0.15s ease;
+}
+
+.chat-header-search:focus-within {
+    width: 200px;
+}
+
+.chat-header-search input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: #dbdee1;
+    font-size: 13px;
+}
+
+.chat-header-search input::placeholder {
+    color: #87898c;
+}
+
+.chat-header-search svg {
+    flex-shrink: 0;
+    color: #87898c;
+}
+
+/* Botón de volver: solo visible en celular, para navegar de vuelta a la lista */
+.chat-back-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #dbdee1;
+    flex-shrink: 0;
+}
+
+.chat-main-empty {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #dbdee1;
+    text-align: center;
+}
+
+.chat-main-empty a {
+    color: #00a8fc;
+}
+
+/* ---------- Tablet (≤768px) ---------- */
+@media (max-width: 768px) {
+    .chat-header-search {
+        width: 110px;
+    }
+
+    .chat-header-search:focus-within {
+        width: 150px;
+    }
+
+    .chat-header-right {
+        gap: 10px;
+    }
+}
+
+/* ---------- Celular (≤425px): una pantalla a la vez ---------- */
+@media (max-width: 430px) {
+    .chat-page .sidebar-wrapper {
+        display: none;
+    }
+
+    .chat-main {
+        width: 100%;
+    }
+
+    .chat-back-btn {
+        display: flex;
+    }
+
+    .chat-header-right {
+        gap: 6px;
+    }
+
+    /* En celular priorizamos el nombre y el buscador, escondemos
+       los botones que menos se usan para que entre todo */
+    .chat-header-right .icon-btn {
+        display: none;
+    }
+
+    .chat-header-search {
+        width: 110px;
+    }
+
+    .chat-header-search:focus-within {
+        width: 140px;
+    }
+}
+
+/* ---------- Celular chico (≤375px): mismas reglas que arriba,
+   pero más ajustadas (sigue siendo celular) ---------- */
+@media (max-width: 375px) {
+    .chat-header {
+        padding: 0 10px;
+    }
+
+    .chat-header-avatar {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    .chat-header-name {
+        font-size: 14px;
+    }
+
+    .chat-header-search {
+        width: 84px;
+    }
+
+    .chat-header-search:focus-within {
+        width: 110px;
+    }
 }

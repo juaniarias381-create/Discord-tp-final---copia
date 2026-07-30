@@ -11,7 +11,7 @@ import ContactChatScreen from './Screens/ContactChatScreen/ContactChatScreen'
 import { ThemeContextProvider } from './Context/ThemeContext'
 import { ContactContextProvider } from './Context/ContactContext'
 
-//Las funciones que devuelven HTML se llaman componentes
+
 function App() {
 
 

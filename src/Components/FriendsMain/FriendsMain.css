@@ -1,0 +1,467 @@
+.friends-main {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #313338;
+    min-width: 0;
+    font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* ---------- Topbar ---------- */
+.friends-topbar {
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.friends-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.friends-topbar-icon {
+    color: #949ba4;
+}
+
+.friends-back-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #dbdee1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.friends-title {
+    color: #f2f3f5;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.topbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: #3f4147;
+}
+
+.friends-tab {
+    background: none;
+    border: none;
+    color: #949ba4;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.friends-tab:hover {
+    background-color: #35373c;
+    color: #dbdee1;
+}
+
+.friends-tab.active {
+    background-color: #404249;
+    color: #ffffff;
+}
+
+.add-friend-tab {
+    background-color: #23a55a;
+    color: #ffffff;
+    margin-left: 4px;
+}
+
+.add-friend-tab:hover {
+    background-color: #1e9550;
+    color: #ffffff;
+}
+
+.add-friend-tab.active {
+    background-color: #1a7d45;
+}
+
+/* ---------- Body layout ---------- */
+.friends-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+.friends-list-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* ---------- Search ---------- */
+.friends-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    background-color: #1e1f22;
+    border: 1px solid #1e1f22;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.friends-search input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: #dbdee1;
+    font-size: 14px;
+}
+
+.friends-search input::placeholder {
+    color: #87898c;
+}
+
+.friends-search svg {
+    color: #87898c;
+    flex-shrink: 0;
+}
+
+/* ---------- List ---------- */
+.list-section-title {
+    color: #949ba4;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #3f4147;
+}
+
+.friends-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.friend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px;
+    border-top: 1px solid #3b3d43;
+    cursor: default;
+    border-radius: 4px;
+}
+
+.friend-row:first-child {
+    border-top: none;
+}
+
+.friend-row:hover {
+    background-color: #35373c;
+    border-top-color: transparent;
+}
+
+.friend-row:hover + .friend-row {
+    border-top-color: transparent;
+}
+
+.friend-avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.friend-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5865f2, #7289da);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.friend-status-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 3px solid #313338;
+    box-sizing: content-box;
+}
+
+.friend-row:hover .friend-status-dot {
+    border-color: #35373c;
+}
+
+.friend-status-dot.online {
+    background-color: #23a55a;
+}
+
+.friend-status-dot.idle {
+    background-color: #313338;
+    box-shadow: inset -2px -2px 0 0 #f0b232;
+}
+
+.friend-row:hover .friend-status-dot.idle {
+    box-shadow: inset -2px -2px 0 0 #f0b232;
+    background-color: #35373c;
+}
+
+.friend-status-dot.dnd {
+    background-color: #f23f43;
+}
+
+.friend-status-dot.dnd::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 2px;
+    background-color: #313338;
+    border-radius: 1px;
+}
+
+.friend-status-dot.offline {
+    background-color: transparent;
+    border-color: #80848e;
+}
+
+.friend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friend-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f2f3f5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friend-sub {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #949ba4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friend-row .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #2b2d31;
+    color: #b5bac1;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.friend-row .icon-btn:hover {
+    background-color: #3a3c43;
+    color: #dbdee1;
+}
+
+.empty-list-msg {
+    color: #949ba4;
+    font-size: 14px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+/* ---------- Add friend panel ---------- */
+.add-friend-panel h2 {
+    color: #f2f3f5;
+    font-size: 20px;
+    margin: 0 0 8px 0;
+}
+
+.add-friend-desc {
+    color: #b5bac1;
+    font-size: 14px;
+    margin: 0 0 16px 0;
+}
+
+.add-friend-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #1e1f22;
+    border-radius: 8px;
+    padding: 8px 8px 8px 16px;
+}
+
+.add-friend-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: #dbdee1;
+    font-size: 14px;
+}
+
+.add-friend-form input::placeholder {
+    color: #87898c;
+}
+
+.add-friend-form button {
+    flex-shrink: 0;
+    background-color: #5865f2;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.add-friend-form button:hover:not(:disabled) {
+    background-color: #4752c4;
+}
+
+.add-friend-form button:disabled {
+    background-color: #3b3d45;
+    color: #80848e;
+    cursor: not-allowed;
+}
+
+/* ---------- Scrollbars ---------- */
+.friends-list-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.friends-list-panel::-webkit-scrollbar-thumb {
+    background-color: #1e1f22;
+    border-radius: 4px;
+}
+
+.friends-list-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- Tablet (≤768px) ---------- */
+@media (max-width: 768px) {
+    .friends-topbar {
+        padding: 0 10px;
+    }
+
+    .friends-topbar-left {
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .friends-tab {
+        font-size: 13px;
+        padding: 6px;
+        white-space: nowrap;
+    }
+
+    .friends-title {
+        display: none;
+    }
+
+    .topbar-divider {
+        display: none;
+    }
+
+    .friends-list-panel {
+        padding: 12px;
+    }
+}
+
+/* ---------- Celular (≤425px) ---------- */
+@media (max-width: 430px) {
+    .friends-back-btn {
+        display: flex;
+    }
+
+    /* La barra de tabs no entra en una sola línea en celular:
+       en vez de scroll horizontal (se veía feo), la dejamos
+       acomodarse en 2 líneas si hace falta. */
+    .friends-topbar {
+        height: auto;
+        min-height: 48px;
+        padding: 8px 10px;
+    }
+
+    .friends-topbar-left {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 6px;
+        row-gap: 6px;
+    }
+
+    .friends-topbar-icon {
+        display: none;
+    }
+
+    .friends-tab {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+
+    .add-friend-tab {
+        margin-left: 0;
+    }
+
+    .friends-list-panel {
+        padding: 10px;
+    }
+
+    .friend-row {
+        gap: 8px;
+        padding: 8px 4px;
+    }
+
+    .friend-row .icon-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* El formulario de añadir amigo se apila en vertical */
+    .add-friend-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .add-friend-form button {
+        width: 100%;
+    }
+}

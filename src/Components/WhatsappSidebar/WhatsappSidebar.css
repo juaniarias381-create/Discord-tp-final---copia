@@ -87,6 +87,67 @@
     box-sizing: border-box;
 }
 
+/* Header estilo Discord móvil ("Mensajes" + buscar/mail/añadir amigos/+).
+   Oculto por defecto, solo se muestra en celular (ver media query abajo). */
+.mobile-sidebar-header {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 12px 8px 12px;
+    flex-shrink: 0;
+}
+
+.mobile-sidebar-title {
+    margin: 0;
+    color: #f2f3f5;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mobile-sidebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-action-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    background-color: #35373c;
+    border: none;
+    color: #dbdee1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.mobile-add-friend-btn {
+    flex: 1;
+    height: 36px;
+    border-radius: 18px;
+    background-color: #35373c;
+    border: none;
+    color: #dbdee1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 0 12px;
+}
+
+.mobile-compose-btn {
+    background-color: #5865f2;
+    color: #ffffff;
+    border-radius: 18px;
+}
+
 .sidebar-search {
     height: 48px;
     padding: 0 10px;
@@ -191,6 +252,36 @@
 
 .status-dot.online {
     background-color: #23a55a;
+}
+
+.status-dot.idle {
+    background-color: #2b2d31;
+    box-shadow: inset -2px -2px 0 0 #f0b232;
+}
+
+.contact-item:hover .status-dot.idle {
+    background-color: #404249;
+    box-shadow: inset -2px -2px 0 0 #f0b232;
+}
+
+.status-dot.dnd {
+    background-color: #f23f43;
+}
+
+.status-dot.dnd::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 2px;
+    background-color: #2b2d31;
+    border-radius: 1px;
+}
+
+.contact-item:hover .status-dot.dnd::after {
+    background-color: #404249;
 }
 
 .status-dot.offline {
@@ -303,4 +394,131 @@
 .sidebar-list::-webkit-scrollbar-track,
 .server-rail::-webkit-scrollbar-track {
     background: transparent;
+}
+
+/* ---------- Tablet (≤768px) ---------- */
+@media (max-width: 768px) {
+    .server-rail {
+        width: 60px;
+        gap: 6px;
+        padding: 10px 0;
+    }
+
+    .server-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 11px;
+    }
+
+    .sidebar {
+        width: 240px;
+    }
+}
+
+/* ---------- Celular (≤425px): el rail se achica más y la lista
+   ocupa el resto del ancho disponible ---------- */
+@media (max-width: 430px) {
+    .server-rail {
+        width: 56px;
+    }
+
+    .server-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 10px;
+    }
+
+    .sidebar {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-preview {
+        max-width: 140px;
+    }
+
+    .mobile-sidebar-header {
+        display: flex;
+    }
+}
+
+/* ---------- Celular chico (≤375px): mismo criterio que arriba,
+   pero todavía más compacto (sigue siendo celular, no tablet) ---------- */
+@media (max-width: 375px) {
+    .server-rail {
+        width: 48px;
+        gap: 4px;
+        padding: 8px 0;
+    }
+
+    .server-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 9px;
+    }
+
+    .contact-preview {
+        max-width: 100px;
+    }
+
+    .contact-item {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .mobile-sidebar-header {
+        padding: 12px 8px 6px 8px;
+        gap: 8px;
+    }
+
+    .mobile-sidebar-title {
+        font-size: 20px;
+    }
+
+    .mobile-sidebar-actions {
+        gap: 6px;
+    }
+
+    .mobile-action-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .mobile-add-friend-btn {
+        gap: 0;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        border-radius: 50%;
+    }
+
+    /* No entra el texto del botón, dejamos solo el ícono */
+    .mobile-add-friend-label {
+        display: none;
+    }
+
+    .mobile-compose-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sidebar-search {
+        padding: 0 8px;
+    }
+
+    .sidebar-user-bar {
+        gap: 6px;
+        padding: 0 6px;
+    }
+
+    .username,
+    .user-status {
+        font-size: 12px;
+    }
+
+    .user-status {
+        font-size: 10px;
+    }
 }

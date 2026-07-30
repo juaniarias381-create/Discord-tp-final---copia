@@ -177,8 +177,24 @@ function ContactContextProvider() {
         )
     }
 
+    function createContact(name) {
+        const new_id = contacts.length > 0
+            ? Math.max(...contacts.map(contact => contact.id)) + 1
+            : 1
+
+        const new_contact = {
+            id: new_id,
+            name: name,
+            lastMessage: "",
+            messages: []
+        }
+
+        setContacts([...contacts, new_contact])
+
+        return new_contact
+    }
+
     /* 
-    createContact
     deleteContactById
     updateContactById
     updateMessageById
@@ -191,7 +207,8 @@ function ContactContextProvider() {
         contact_selected,
         deleteMessageById,
         createMessage,
-        deleteAllMessages
+        deleteAllMessages,
+        createContact
     }
     return (
         <ContactContext.Provider value={provider_values}>

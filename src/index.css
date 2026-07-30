@@ -1,6 +1,3 @@
-/* index.css
-   Reset global minimo: saca el margin por defecto del <body>
-   y hace que la app ocupe toda la pantalla sin bordes ni scroll extra. */
 
 * {
     box-sizing: border-box;
