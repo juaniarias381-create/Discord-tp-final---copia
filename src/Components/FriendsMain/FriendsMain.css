@@ -26,10 +26,6 @@
     gap: 16px;
 }
 
-.friends-topbar-icon {
-    color: #949ba4;
-}
-
 .friends-back-btn {
     display: none;
     align-items: center;
@@ -374,8 +370,8 @@
     background: transparent;
 }
 
-/* ---------- Tablet (≤768px) ---------- */
-@media (max-width: 768px) {
+/* ---------- Tablet (≤900px) ---------- */
+@media (max-width: 900px) {
     .friends-topbar {
         padding: 0 10px;
     }
@@ -404,8 +400,8 @@
     }
 }
 
-/* ---------- Celular (≤425px) ---------- */
-@media (max-width: 430px) {
+/* ---------- Celular (≤530px) ---------- */
+@media (max-width: 530px) {
     .friends-back-btn {
         display: flex;
     }
@@ -424,10 +420,6 @@
         overflow-x: visible;
         gap: 6px;
         row-gap: 6px;
-    }
-
-    .friends-topbar-icon {
-        display: none;
     }
 
     .friends-tab {

@@ -6,10 +6,10 @@
     overflow: hidden;
 }
 
-/* ---------- Celular (≤425px): mostramos solo la lista de contactos,
+/* ---------- Celular (≤530px): mostramos solo la lista de contactos,
    como pantalla de "inicio" (igual que WhatsApp). Con el botón
    "Añadir amigos" se puede pasar a ver la pantalla de Amigos. ---------- */
-@media (max-width: 430px) {
+@media (max-width: 530px) {
     .home-page .friends-main {
         display: none;
     }

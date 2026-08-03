@@ -144,8 +144,8 @@
     color: #00a8fc;
 }
 
-/* ---------- Tablet (≤768px) ---------- */
-@media (max-width: 768px) {
+/* ---------- Tablet (≤900px) ---------- */
+@media (max-width: 900px) {
     .chat-header-search {
         width: 110px;
     }
@@ -159,8 +159,8 @@
     }
 }
 
-/* ---------- Celular (≤425px): una pantalla a la vez ---------- */
-@media (max-width: 430px) {
+/* ---------- Celular (≤530px): una pantalla a la vez ---------- */
+@media (max-width: 530px) {
     .chat-page .sidebar-wrapper {
         display: none;
     }
