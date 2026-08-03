@@ -1,5 +1,6 @@
 import { useContext, useState } from "react"
 import EmojiPicker, { Theme } from "emoji-picker-react"
+import TextareaAutosize from "react-textarea-autosize"
 import MessagesList from "./MessagesList"
 import { ContactContext } from "../../Context/ContactContext"
 import "./Messages.css"
@@ -24,6 +25,14 @@ function Messages() {
     function handleEmojiClick(emojiData) {
         setMessageText(messageText + emojiData.emoji)
         setShowEmojiPicker(false)
+    }
+
+    function handleKeyDown(event) {
+        // Enter manda el mensaje, Shift+Enter hace un salto de línea
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault()
+            event.target.form.requestSubmit()
+        }
     }
 
     return (
@@ -66,12 +75,15 @@ function Messages() {
                     )}
                 </div>
 
-                <textarea
+                <TextareaAutosize
                     id="message"
                     name="message"
                     placeholder="Escribe un mensaje"
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    minRows={1}
+                    maxRows={6}
                 />
                 <button type="submit" className="icon-btn mic-btn">
                     {messageText.trim() === "" ? (

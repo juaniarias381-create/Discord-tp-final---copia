@@ -7,7 +7,7 @@ import { ContactContext } from '../../Context/ContactContext'
 import './ContactChatScreen.css'
 
 const ContactChatScreen = () => {
-    const {contact_selected} = useContext(ContactContext)
+    const { contact_selected, openProfileModal } = useContext(ContactContext)
     if (!contact_selected) {
         return (
             <div className="chat-page">
@@ -30,7 +30,12 @@ const ContactChatScreen = () => {
                                 <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
                             </svg>
                         </Link>
-                        <div className="chat-header-avatar">
+                        <div 
+                            className="chat-header-avatar"
+                            onClick={() => openProfileModal(contact_selected.id)}
+                            style={{ cursor: 'pointer' }}
+                            title={`Ver perfil de ${contact_selected.name}`}
+                        >
                             {contact_selected.name.charAt(0)}
                         </div>
                         <h1 className="chat-header-name">{contact_selected.name}</h1>

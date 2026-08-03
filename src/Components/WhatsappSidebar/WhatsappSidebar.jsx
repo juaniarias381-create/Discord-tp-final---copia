@@ -14,7 +14,7 @@ const mock_servers = [
 ]
 
 const WhatsappSidebar = ({ onAddFriendClick }) => {
-    const { contacts } = useContext(ContactContext)
+    const { contacts, openProfileModal } = useContext(ContactContext)
     const { contact_id } = useParams()
     const [search, setSearch] = useState("")
 
@@ -96,7 +96,15 @@ const WhatsappSidebar = ({ onAddFriendClick }) => {
                                         key={contact.id}
                                         className={`contact-item${isActive ? ' active' : ''}`}
                                     >
-                                        <div className="contact-avatar-wrapper">
+                                        <div 
+                                            className="contact-avatar-wrapper"
+                                            onClick={(e) => {
+                                                e.preventDefault()
+                                                e.stopPropagation()
+                                                openProfileModal(contact.id)
+                                            }}
+                                            title={`Ver perfil de ${contact.name}`}
+                                        >
                                             <div className="contact-avatar">
                                                 {contact.name.charAt(0)}
                                             </div>

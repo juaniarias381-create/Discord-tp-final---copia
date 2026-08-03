@@ -1,0 +1,275 @@
+/* Discord-like User Profile Modal Styles */
+
+.user-profile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Asegurar que esté por encima de todo */
+    backdrop-filter: blur(2px);
+}
+
+.user-profile-card {
+    width: 350px;
+    background-color: #1e1f22; /* Fondo exterior de Discord */
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #f2f3f5;
+    position: relative;
+}
+
+/* Banner superior */
+.user-profile-banner {
+    height: 105px;
+    position: relative;
+    width: 100%;
+}
+
+.user-profile-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.user-profile-close-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Contenedor del avatar flotante */
+.user-profile-avatar-container {
+    position: relative;
+    height: 38px; /* Espacio para que el avatar que sobresale no tape el texto */
+}
+
+.user-profile-avatar {
+    position: absolute;
+    top: -45px;
+    left: 16px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #5865f2; /* Color blurple de Discord */
+    border: 6px solid #1e1f22; /* Borde que coincide con el fondo exterior */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Indicador de estado del perfil */
+.user-profile-status-badge {
+    position: absolute;
+    top: 10px;
+    left: 72px; /* Alineado al borde inferior derecho del avatar */
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 4px solid #1e1f22; /* Borde grueso para separar */
+}
+
+.user-profile-status-badge.online {
+    background-color: #23a55a; /* Verde Discord */
+}
+
+.user-profile-status-badge.idle {
+    background-color: #f0b232; /* Amarillo Ausente */
+}
+
+.user-profile-status-badge.dnd {
+    background-color: #f23f43; /* Rojo No Molestar */
+}
+
+.user-profile-status-badge.offline {
+    background-color: #80848e; /* Gris Desconectado */
+}
+
+/* Insignias estilo Discord (Badges) */
+.user-profile-badges {
+    position: absolute;
+    top: 115px; /* Justo debajo del banner */
+    right: 16px;
+    display: flex;
+    gap: 4px;
+    background-color: #111214;
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.user-badge {
+    color: #f47fff; /* Violeta Nitro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-badge:last-child {
+    color: #5865f2; /* Blurple */
+}
+
+/* Cuerpo de la tarjeta */
+.user-profile-body {
+    background-color: #111214; /* Fondo interno oscuro de Discord */
+    margin: 8px;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.user-profile-header-info {
+    margin-bottom: 12px;
+}
+
+.user-profile-display-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.user-profile-username {
+    font-size: 14px;
+    color: #b5bac1;
+    margin-top: 2px;
+}
+
+.user-profile-custom-status {
+    font-size: 13px;
+    color: #dbdee1;
+    background-color: #232428;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-top: 8px;
+    display: inline-block;
+    max-width: 100%;
+    word-break: break-all;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.user-profile-divider {
+    height: 1px;
+    background-color: #2b2d31;
+    margin: 12px 0;
+}
+
+/* Secciones de contenido */
+.user-profile-section {
+    margin-bottom: 12px;
+}
+
+.user-profile-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #949ba4;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+}
+
+.user-profile-bio {
+    font-size: 13px;
+    line-height: 18px;
+    color: #dbdee1;
+    margin: 0;
+    white-space: pre-line;
+}
+
+.user-profile-date {
+    font-size: 13px;
+    color: #dbdee1;
+    margin: 0;
+}
+
+/* Contenedor de etiquetas de roles */
+.user-profile-roles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.user-profile-role-tag {
+    display: flex;
+    align-items: center;
+    background-color: #2b2d31;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #dbdee1;
+}
+
+.user-profile-role-tag .role-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #5865f2; /* Blurple */
+    margin-right: 6px;
+}
+
+/* Formulario de Mensaje Directo */
+.user-profile-dm-form {
+    margin-top: 14px;
+}
+
+.user-profile-dm-input {
+    width: 100%;
+    background-color: #383a40;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #f2f3f5;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.user-profile-dm-input::placeholder {
+    color: #949ba4;
+}
+
+.user-profile-dm-input:focus {
+    border-color: #5865f2; /* Foco color Discord */
+}
+
+/* Animación de apertura */
+.animate-fade-in {
+    animation: zoomIn 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

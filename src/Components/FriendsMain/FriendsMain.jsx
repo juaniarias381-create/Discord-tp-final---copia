@@ -15,7 +15,7 @@ const initial_friends = [
 const status_labels = { online: "En línea", idle: "Ausente", dnd: "No molestar" }
 
 const FriendsMain = ({ onBackMobile }) => {
-    const { createContact } = useContext(ContactContext)
+    const { createContact, openProfileModal } = useContext(ContactContext)
     const navigate = useNavigate()
     const [tab, setTab] = useState("online")
     const [search, setSearch] = useState("")
@@ -83,7 +83,12 @@ const FriendsMain = ({ onBackMobile }) => {
                             <div className="friends-list">
                                 {visible_friends.map(friend => (
                                     <div className="friend-row" key={friend.id}>
-                                        <div className="friend-avatar-wrapper">
+                                        <div 
+                                            className="friend-avatar-wrapper"
+                                            onClick={() => openProfileModal(friend.id)}
+                                            style={{ cursor: 'pointer' }}
+                                            title={`Ver perfil de ${friend.name}`}
+                                        >
                                             <div className="friend-avatar">{friend.name.charAt(0)}</div>
                                             <span className={`friend-status-dot ${friend.status}`}></span>
                                         </div>
